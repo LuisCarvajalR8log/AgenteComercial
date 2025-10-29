@@ -1,0 +1,13 @@
+
+services:
+  api:
+    build:
+      context: ../backend
+      dockerfile: ../infra/Dockerfile.api
+    container_name: kavak_api
+    ports:
+      - "8000:8000"
+    environment:
+      - PYTHONPATH=/app
+    volumes:
+      - ../backend:/app
